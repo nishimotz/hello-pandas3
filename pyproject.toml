@@ -11,3 +11,37 @@ dependencies = [
 
 [tool.uv]
 # デフォルトは pandas 3.x。比較用に uv run --with pandas==2.3 で上書き可能
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "pandas-stubs>=2.3.2.250926",
+    "pyright>=1.1.406",
+    "ruff>=0.13.2",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"exercises/*/verify_*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+check_untyped_defs = true
+no_implicit_optional = true
+ignore_missing_imports = true
+exclude = ["^\\.venv/"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+exclude = [".venv", "**/__pycache__"]

@@ -46,8 +46,3 @@ python verify_removals.py
 
 実行すると「新しい書き方」だけが動くことを確認できます。  
 コメントを外すと、削除された API でエラーになる様子を体験できます。
-
-## 旧教材の置き換えメモ
-
-- `fillna(method="ffill")` は **`ffill()`** に置き換える
-- `read_csv(delim_whitespace=True)` は **`sep=r"\\s+"`** に置き換える

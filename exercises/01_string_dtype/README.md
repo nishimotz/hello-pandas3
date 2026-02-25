@@ -58,7 +58,3 @@ uv run --with pandas==2.3 --with pyarrow python verify_string_dtype.py
 | `dtype == object` | `True` | `False` |
 | 数値（例: 123）の代入 | できる | `TypeError` |
 | 欠損値の表現 | `None` (NoneType) | `NaN` (float) |
-
-## 旧教材の置き換えメモ
-
-- `dtype == object` で文字列判定している教材は **`is_string_dtype`** に置き換える

@@ -12,6 +12,7 @@ print(filled)
 
 print("\n=== 2. read_csv(delim_whitespace=True) は削除 → sep=r'\\s+' ===\n")
 from io import StringIO
+
 csv_like = "a  b   c\n1  2   3\n4  5   6"
 # 昔: pd.read_csv(StringIO(csv_like), delim_whitespace=True)
 df = pd.read_csv(StringIO(csv_like), sep=r"\s+")

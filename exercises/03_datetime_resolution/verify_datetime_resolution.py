@@ -2,7 +2,6 @@
 演習3: pandas 3.0 の datetime/timedelta 解像度の挙動を検証するスクリプト。
 """
 import pandas as pd
-import numpy as np
 
 print("=== 1. 文字列から to_datetime → 解像度は？ ===\n")
 ts = pd.to_datetime(["2024-03-22 11:36:00"])

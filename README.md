@@ -26,6 +26,9 @@ pandas 3.0 の **breaking changes** をライブコーディングで検証す�
 uv sync
 uv run python exercises/01_string_dtype/verify_string_dtype.py
 uv run --with pandas==2.3 --with pyarrow python exercises/01_string_dtype/verify_string_dtype.py
+uv run ruff check .
+uv run mypy exercises
+uv run pyright
 ```
 
 未インストール時: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -58,6 +61,29 @@ uv run --with pandas==2.3 --with pyarrow python exercises/01_string_dtype/verify
 | 2 | [Copy-on-Write（CoW）](exercises/02_copy_on_write/) | チェーン代入が効かなくなる・`.loc` で直接代入 |
 | 3 | [datetime 解像度](exercises/03_datetime_resolution/) | 文字列からの datetime がデフォルトでマイクロ秒解像度になる |
 | 4 | [削除された API](exercises/04_removals/) | `fillna(method=...)`, `read_csv(delim_whitespace)` など |
+| 5 | [型安全とツール連携](exercises/05_type_safety/) | `ruff` / `mypy` / `pyright` と pandas 3.0 の相性を体験 |
+
+## 型安全（ruff / mypy / pyright）
+
+この教材は、挙動の差分確認に加えて、静的解析ツールとの連携も試せます。
+
+- `ruff`: import 整理・基本的な静的チェック
+- `mypy`: 型ヒントベースのチェック（`pandas-stubs` 利用）
+- `pyright`: エディタ連携向けの型チェック
+
+実行例:
+
+```bash
+uv sync --group dev
+uv run ruff check .
+uv run mypy exercises
+uv run pyright
+```
+
+注意:
+
+- CoW のチェーン代入問題（`df[df["a"] > 0]["b"] = 1`）は、静的解析だけで必ず検出できるわけではありません。
+- そのため、型チェックに加えて実行デモ・テストで挙動を確認する前提です。
 
 ## 参考リンク
 

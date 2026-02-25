@@ -40,7 +40,3 @@ ns = s.dt.as_unit("ns").astype("int64")
 ```bash
 python verify_datetime_resolution.py
 ```
-
-## 旧教材の置き換えメモ
-
-- `astype("int64")` を **ナノ秒前提で使っている教材**は `as_unit("ns")` を挟む

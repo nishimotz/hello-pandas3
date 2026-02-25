@@ -22,6 +22,7 @@ is_object = df["name"].dtype == object
 print(f"df['name'].dtype == object → {is_object}")
 # 3.0 では False になるので、文字列列の判定は object に依存しないようにする
 from pandas.api.types import is_string_dtype
+
 print(f"is_string_dtype(df['name']) → {is_string_dtype(df['name'])}")
 
 print("\n=== 4. str 列に非文字列を代入すると？ ===\n")
