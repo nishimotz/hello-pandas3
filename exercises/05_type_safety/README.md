@@ -19,6 +19,21 @@ uv run mypy exercises/05_type_safety
 uv run pyright exercises/05_type_safety
 ```
 
+**静的解析で「エラーを出したい」とき**（何が検出されるか体験する）:
+
+```bash
+# 意図的に型エラー・未使用変数・pandas 非推奨パターンを含むファイル
+uv run ruff check exercises/05_type_safety/intentional_errors.py
+uv run mypy   exercises/05_type_safety/intentional_errors.py
+uv run pyright exercises/05_type_safety/intentional_errors.py
+```
+
+ruff の **PD（pandas-vet）** で出る pandas 3 まわりの例:
+- **PD002**: `inplace=True` は避ける（CoW 時代は特に一貫性がない）
+- **PD003**: `.isnull()` → `.isna()` を使う
+- **PD004**: `.notnull()` → `.notna()` を使う
+- **PD015**: `pd.merge()` → `df.merge()` でメソッドチェーンしやすくする
+
 ## ポイント
 
 - `Series` の要素型（例: `pd.Series[str]`）を関数境界で明示すると、意図が読みやすくなる
