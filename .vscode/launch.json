@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: 現在のファイルを実行",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Python: 演習1 文字列型",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/exercises/01_string_dtype/verify_string_dtype.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Python: 演習2 Copy-on-Write",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/exercises/02_copy_on_write/verify_cow.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Python: 演習3 datetime解像度",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/exercises/03_datetime_resolution/verify_datetime_resolution.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Python: 演習4 削除されたAPI",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/exercises/04_removals/verify_removals.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

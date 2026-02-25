@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "uv: 現在のファイルを実行（デフォルト pandas）",
+      "type": "shell",
+      "command": "uv run python ${file}",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "uv: 現在のファイルを pandas 2.3 で実行",
+      "type": "shell",
+      "command": "uv run --with pandas==2.3 --with pyarrow python ${file}",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "uv: 現在のファイルを pandas 3.0 で実行",
+      "type": "shell",
+      "command": "uv run --with pandas==3.0 --with pyarrow python ${file}",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "new" }
+    }
+  ]
+}

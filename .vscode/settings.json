@@ -1,0 +1,19 @@
+{
+  // === Python: このリポジトリ用の仮想環境を優先 ===
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+
+  // === 演習スクリプトを開いた状態でそのまま実行しやすくする ===
+  // 編集中のファイルを「Run Python File」で実行したときの挙動
+  "python.terminal.executeInTerminal": true,
+
+  // === 保存時フォーマット（Black を入れると有効、不要なら "editor.formatOnSave": false に） ===
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.python"
+  },
+
+  // === テスト／実行のカレントディレクトリ ===
+  // 演習フォルダから相対パスでファイルを読む場合にワークスペースルートが便利
+  "terminal.integrated.cwd": "${workspaceFolder}"
+}

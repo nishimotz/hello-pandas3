@@ -1,0 +1,13 @@
+[project]
+name = "hello-pandas3"
+version = "0.1.0"
+description = "pandas 3.0 の breaking changes をライブコーディングで検証する勉強会用教材"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=3.0",
+    "pyarrow>=14.0",
+]
+
+[tool.uv]
+# デフォルトは pandas 3.x。比較用に uv run --with pandas==2.3 で上書き可能
